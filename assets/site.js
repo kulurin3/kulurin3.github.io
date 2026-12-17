@@ -57,7 +57,7 @@ if(host){
   for(const item of days.get(k)){
    const row=one('div','cal-row'),label=item.time||(item.start===item.end?'終日':[item.start,item.end].map(v=>v.slice(5).replace('-','/')).join('〜'));
    row.append(one('b','',label),one('span','',item.title));
-   if(item.info)row.append(one('div','cast',item.info));
+   if(item.info.trim() && item.info.trim()!==item.title.trim())row.append(one('div','cast',item.info));
    detail.append(row)
   }
  }

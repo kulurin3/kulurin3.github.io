@@ -38,7 +38,8 @@ if(host){
  const dates=[...days.keys()].sort(),months=[...new Set(dates.map(d=>d.slice(0,7)))];
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
  const shows=dates.filter(d=>days.get(d).some(i=>i.title.includes('公演日')));
- const initial=dates.find(d=>d===today)||dates.find(d=>d>today)||shows[0]||dates[0];
+ const current=host.dataset.preferCurrentMonth==='true'?dates.filter(d=>d.startsWith(today.slice(0,7))):[];
+ const initial=current.find(d=>d>=today)||current[current.length-1]||dates.find(d=>d>=today)||shows[0]||dates[0];
  const bar=one('div','cal-bar'),grid=one('div','cal-grid'),detail=one('div','cal-detail'),sel=one('select','');
  sel.setAttribute('aria-label','表示月');detail.setAttribute('aria-live','polite');
  const monthText=m=>m.slice(0,4)+'年'+Number(m.slice(5))+'月';
